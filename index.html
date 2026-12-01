@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DexWAC jointly pretrains a world model, actor, and critic for dexterous robot manipulation and model-based policy improvement.">
+  <title>DexWAC — Unified World–Actor–Critic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-orb orb-blue"></div>
+    <div class="hero-orb orb-green"></div>
+    <div class="hero-orb orb-purple"></div>
+    <main class="hero-content">
+      <div class="eyebrow">World · Actor · Critic</div>
+      <h1><span class="dex">Dex</span><span class="world">W</span><span class="actor">A</span><span class="critic">C</span></h1>
+      <p class="subtitle">A Unified World–Actor–Critic Model<br>for Dexterous Robot Manipulation</p>
+
+      <div class="authors" aria-label="Authors">
+        <a href="#affiliations">Hongjia Liu<sup>1,2</sup></a>
+        <a href="#affiliations">Dacheng Zhou<sup>2,3</sup></a>
+        <a href="#affiliations">Minghao Fu<sup>1</sup></a>
+        <a href="#affiliations">Chuanjun Guo<sup>2</sup></a>
+        <a href="#affiliations">Tianze Wang<sup>2</sup></a>
+        <a href="#affiliations">Qingtao Liu<sup>2</sup></a>
+        <a href="#affiliations">He Wang<sup>2,4</sup></a>
+        <a href="#affiliations">Li Yi<sup>2,5</sup></a>
+      </div>
+
+      <div id="affiliations" class="affiliations">
+        <span><sup>1</sup> University of California, San Diego</span>
+        <span><sup>2</sup> Galbot</span>
+        <span><sup>3</sup> École Polytechnique Fédérale de Lausanne (EPFL), Switzerland</span>
+        <span><sup>4</sup> Peking University</span>
+        <span><sup>5</sup> Tsinghua University</span>
+      </div>
+
+      <div class="actions">
+        <a class="button button-primary" href="DexWAC.pdf">Paper <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href="#method">Method</a>
+        <a class="button button-secondary" href="#results">Results</a>
+      </div>
+    </main>
+  </header>
+
+  <main>
+    <section class="intro section-shell">
+      <p class="lead">Robot demonstrations reveal more than actions. They show how actions change the world and whether those changes advance the task.</p>
+      <p>DexWAC learns an actor, an action-conditioned world model, and a bootstrapped critic with shared representations in a single robot pretraining stage. The learned world model and critic are adapted on real rollouts and reused for policy improvement.</p>
+    </section>
+
+    <section id="method" class="section-shell">
+      <div class="section-heading">
+        <span>01</span>
+        <div>
+          <h2>One pretraining stage, three capabilities</h2>
+          <p>Jointly learn to act, predict, and evaluate.</p>
+        </div>
+      </div>
+      <figure class="figure-card wide">
+        <img src="assets/workflow.png" alt="Three-stage DexWAC workflow showing joint pretraining, world-model adaptation, and model-based policy optimization.">
+        <figcaption>DexWAC unifies world, actor, and critic pretraining, adapts predictive and value estimates with execution data, and supports imagined policy improvement.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section-shell feature-grid">
+      <article class="feature world-feature">
+        <div class="feature-index">W</div>
+        <h3>Predict</h3>
+        <p>An image-editing backbone predicts visual latents and proprioception at action-chunk endpoints, skipping intermediate video frames.</p>
+      </article>
+      <article class="feature actor-feature">
+        <div class="feature-index">A</div>
+        <h3>Act</h3>
+        <p>A compact actor expert generates action chunks from shared language, visual, and proprioceptive context.</p>
+      </article>
+      <article class="feature critic-feature">
+        <div class="feature-index">C</div>
+        <h3>Evaluate</h3>
+        <p>A bootstrapped critic encodes task progress and evaluates world-model-predicted outcomes for policy improvement.</p>
+      </article>
+    </section>
+
+    <section id="results" class="results-band">
+      <div class="section-shell">
+        <div class="section-heading light">
+          <span>02</span>
+          <div>
+            <h2>Competitive policies and world models</h2>
+            <p>Simulation, visual prediction, and real-robot evaluation.</p>
+          </div>
+        </div>
+        <div class="metrics">
+          <article>
+            <strong>88.1<span>%</span></strong>
+            <p>average success on RoboTwin 2.0</p>
+          </article>
+          <article>
+            <strong>75<span>%</span></strong>
+            <p>average success across two real-robot tasks</p>
+          </article>
+          <article>
+            <strong>8.5<span>×</span></strong>
+            <p>faster world-model prediction than FACT</p>
+          </article>
+          <article>
+            <strong>38<span>%</span></strong>
+            <p>lower wrist-view LPIPS than the strongest baseline</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell">
+      <div class="section-heading">
+        <span>03</span>
+        <div>
+          <h2>Shared context, causal routes</h2>
+          <p>The actor, world model, and critic share representations while preserving the dependencies required by each objective.</p>
+        </div>
+      </div>
+      <figure class="figure-card">
+        <img src="assets/architecture.png" alt="DexWAC architecture and attention masks compared with typical world-action models.">
+        <figcaption>The world backbone provides contextual representations to the actor–critic expert. Causal attention prevents future targets from leaking into action generation.</figcaption>
+      </figure>
+    </section>
+
+    <section class="abstract section-shell">
+      <div class="section-heading">
+        <span>04</span>
+        <div><h2>Abstract</h2></div>
+      </div>
+      <p>Robot demonstrations provide more than actions to imitate: they reveal how actions change the world and how those changes contribute to task success. Recent world–action models extend vision–language–action models with the first signal by jointly predicting actions and future observations, yet this predictive ability serves only as an auxiliary loss for policy learning. Meanwhile, most policy improvement methods learn dynamics and values in separate models, increasing training overhead and limiting representation sharing between these complementary objectives.</p>
+      <p>We introduce <strong>DexWAC</strong>, a unified world–actor–critic model that jointly learns an actor, an action-conditioned world model, and a bootstrapped critic in a single robot pretraining stage. Visual prediction encourages control-relevant features, while value supervision promotes task-relevant representations. Built on an image-editing backbone, DexWAC predicts the visual latent, proprioception, reward, and continuation at action-chunk endpoints without generating intermediate video frames.</p>
+      <p>After adapting the world model and critic on real rollouts, we improve the pretrained actor through critic-guided best-of-<em>N</em> selection and PPO on imagined rollouts. DexWAC surpasses large-scale pretrained VLA and WAM baselines in simulation and achieves 75% average success on two real-world tasks, compared with 45% for π<sub>0.5</sub>. Its world model is more accurate and faster than video-based baselines, and ablations confirm that learning dynamics and value together improves the policy.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-mark"><span class="dex">Dex</span><span class="world">W</span><span class="actor">A</span><span class="critic">C</span></div>
+    <p>Unified world–actor–critic learning for dexterous robot manipulation.</p>
+  </footer>
+</body>
+</html>
