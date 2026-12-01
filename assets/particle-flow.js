@@ -17,10 +17,10 @@
     const amplitude = height * .17;
     for (let strand = 0; strand < palette.length; strand++) {
       ctx.fillStyle = palette[strand];
-      for (let thread = -3; thread <= 3; thread++) {
-        const offset = thread / 3;
+      for (let thread = -4; thread <= 4; thread++) {
+        const offset = thread / 4;
         const drift = time * 10 + strand * 11 + thread * 2.7;
-        ctx.globalAlpha = .62 - Math.abs(offset) * .26;
+        ctx.globalAlpha = .80 - Math.abs(offset) * .27;
         ctx.beginPath();
         for (let i = -1; i <= count; i++) {
           const x = (i * spacing + drift % spacing);
@@ -28,10 +28,10 @@
           const phase = turn * (1.35 * u + strand / 3) - time * .16;
           const depth = Math.cos(phase);
           const axis = height * (.52 + .11 * Math.sin(turn * u + .35));
-          const spread = height * (.035 + .015 * depth);
+          const spread = height * (.049 + .020 * depth);
           const y = axis + amplitude * Math.sin(phase) + offset * spread
             + 2.5 * Math.sin(u * 28 + time * .2 + thread * .35);
-          const radius = (width < 600 ? .9 : 1.2) * (1 + .18 * depth - .14 * Math.abs(offset));
+          const radius = (width < 600 ? 1 : 1.32) * (1 + .18 * depth - .14 * Math.abs(offset));
           ctx.moveTo(x + radius, y);
           ctx.arc(x, y, radius, 0, turn);
         }
