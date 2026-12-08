@@ -8,7 +8,7 @@
   <meta property="og:title" content="DexWAC: A Unified World–Actor–Critic Model for Dexterous Robot Manipulation">
   <meta property="og:image" content="https://lhj-lhj.github.io/DexWAC/assets/video-poster.jpg">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="assets/paper-layout.css?v=3">
+  <link rel="stylesheet" href="assets/paper-layout.css?v=4">
   <script defer src="assets/particle-flow.js?v=2"></script>
 </head>
 <body>
@@ -39,29 +39,31 @@
     </div>
   </header>
   <main>
-    <section class="video-section" aria-labelledby="video">
-      <h2 id="video">Video</h2>
+    <section class="video-section" id="video" aria-label="Overview video">
       <div class="video-frame">
         <video controls playsinline preload="metadata" poster="assets/video-poster.jpg" width="1920" height="1080">
           <source src="assets/dexwac-video.mp4" type="video/mp4">
           Your browser does not support embedded video. <a href="assets/dexwac-video.mp4">Download the video</a>.
         </video>
       </div>
-      <p class="video-note">2.5-minute overview with narration · <a href="assets/dexwac-video.mp4" download>Download MP4</a></p>
+      <p class="video-note">Narrated overview · 2:37 · <a href="assets/dexwac-video.mp4" download>Download MP4</a></p>
     </section>
-    <section class="abstract" aria-labelledby="abstract">
+    <section class="abstract block" aria-labelledby="abstract">
       <h2 id="abstract">Abstract</h2>
       <p>Robot demonstrations provide more than actions to imitate: they reveal how actions change the world and how those changes contribute to task success. Recent world–action models (WAMs) extend vision–language–action (VLA) models with the first signal by jointly predicting actions and future observations, yet this predictive ability serves only as an auxiliary loss for policy learning. Meanwhile, most policy improvement methods learn dynamics and values in separate models, increasing training overhead and limiting representation sharing between these complementary objectives.</p>
       <p>We introduce <strong>DexWAC</strong>, a unified world–actor–critic model that jointly learns an actor, an action-conditioned world model, and a bootstrapped critic in a single robot pretraining stage. Our key insight is that visual prediction encourages control-relevant features, while value supervision promotes task-relevant representations; together, they shape a representation suited to policy learning. Built on an image-editing backbone, DexWAC predicts, for each action chunk, the visual latent and proprioception at its endpoint together with its reward and continuation, so the world model alone efficiently yields complete imagined transitions without generating intermediate video frames.</p>
       <p>After adapting the world model and critic on real rollouts, we improve the pretrained actor through either critic-guided best-of-<em>N</em> selection or PPO on imagined rollouts. DexWAC surpasses the large-scale pretrained VLA and WAM baselines in simulation and achieves 75% average success on two real-world tasks, compared with 45% for π<sub>0.5</sub>. Its world model is more accurate and faster than video-based baselines, and ablations confirm that learning dynamics and value together improves the policy.</p>
     </section>
+    <section class="block method" aria-labelledby="method">
+      <h2 id="method">Method</h2>
+    </section>
     <figure>
       <a href="assets/workflow.png"><img src="assets/workflow-web.png" width="2400" height="1230" loading="lazy" alt="DexWAC workflow from joint pretraining through rollout adaptation to model-based policy improvement."></a>
-      <figcaption>Figure 1. DexWAC training and policy improvement.</figcaption>
+      <figcaption><b>Figure 1.</b> DexWAC training and policy improvement.</figcaption>
     </figure>
     <figure>
       <a href="assets/architecture.png"><img src="assets/architecture.png" width="2684" height="1440" loading="lazy" alt="DexWAC actor, critic, and world model with their attention masks."></a>
-      <figcaption>Figure 2. DexWAC architecture and attention masks.</figcaption>
+      <figcaption><b>Figure 2.</b> DexWAC architecture and attention masks.</figcaption>
     </figure>
   </main>
 </body>
