@@ -123,6 +123,33 @@ figure a { border-radius: 12px; overflow: hidden; }
 figure img { width: 100%; height: auto; }
 figcaption { margin: 12px auto 0; max-width: 720px; font: 14.5px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-align: center; color: #506373; }
 figcaption b { color: #19364a; font-weight: 650; }
+main .bibtex { width: min(820px, calc(100% - 40px)); }
+.bib-card {
+  position: relative;
+  border: 1px solid #e3eaee;
+  border-radius: 12px;
+  background: #f5f7f8;
+}
+.bib-card pre {
+  margin: 0;
+  padding: 26px 28px;
+  overflow-x: auto;
+  font: 14px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #2b3b47;
+}
+.bib-actions { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; }
+.bib-btn {
+  padding: 6px 12px;
+  border: 1px solid #dbe3e8;
+  border-radius: 8px;
+  background: #ffffffe6;
+  color: #506373;
+  font: 500 12.5px/1.2 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.bib-btn:hover { border-color: #b9c8d2; color: #19364a; background: #fff; }
+.bib-btn:focus-visible { outline: 3px solid #247fc0; outline-offset: 2px; }
 @media (max-width: 600px) {
   .paper-heading { padding: 32px 15px 26px; }
   #particle-flow { opacity: .76; }
@@ -134,4 +161,7 @@ figcaption b { color: #19364a; font-weight: 650; }
   main .video-section { width: calc(100% - 20px); }
   .video-frame { border-radius: 10px; }
   h2 { font-size: 23px; }
+  main .bibtex { width: calc(100% - 20px); }
+  .bib-actions { position: static; justify-content: flex-end; padding: 10px 10px 0; }
+  .bib-card pre { padding: 14px 16px 20px; font-size: 12.5px; }
 }

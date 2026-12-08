@@ -8,7 +8,7 @@
   <meta property="og:title" content="DexWAC: A Unified World–Actor–Critic Model for Dexterous Robot Manipulation">
   <meta property="og:image" content="https://lhj-lhj.github.io/DexWAC/assets/video-poster.jpg">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="assets/paper-layout.css?v=4">
+  <link rel="stylesheet" href="assets/paper-layout.css?v=5">
   <script defer src="assets/particle-flow.js?v=2"></script>
 </head>
 <body>
@@ -32,7 +32,7 @@
         <span><sup>6</sup> Shanghai Qi Zhi Institute</span>
       </p>
       <div class="paper-resources">
-        <a class="paper-link" href="DexWAC.pdf">Paper <span aria-hidden="true">↗</span></a>
+        <a class="paper-link" href="https://arxiv.org/abs/2611.32654" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
         <a class="video-link" href="#video">Video <span aria-hidden="true">▶</span></a>
         <span class="code-status">Code coming soon</span>
       </div>
@@ -65,6 +65,31 @@
       <a href="assets/architecture.png"><img src="assets/architecture.png" width="2684" height="1440" loading="lazy" alt="DexWAC actor, critic, and world model with their attention masks."></a>
       <figcaption><b>Figure 2.</b> DexWAC architecture and attention masks.</figcaption>
     </figure>
+    <section class="block bibtex" aria-labelledby="bibtex">
+      <h2 id="bibtex">BibTeX</h2>
+      <div class="bib-card">
+        <div class="bib-actions">
+          <button type="button" class="bib-btn" id="bib-copy">Copy</button>
+          <a class="bib-btn" href="dexwac.bib" download>Download .bib</a>
+        </div>
+        <pre><code id="bib-text">@article{liu2026dexwac,
+  title={DexWAC: A Unified World--Actor--Critic Model for Dexterous Robot Manipulation},
+  author={Liu, Hongjia and Zhou, Dacheng and Fu, Minghao and Guo, Chuanjun and
+          Wang, Tianze and Liu, Qingtao and Wang, He and Yi, Li},
+  journal={arXiv preprint arXiv:2611.32654},
+  year={2026}
+}</code></pre>
+      </div>
+    </section>
   </main>
+  <script>
+    document.getElementById('bib-copy').addEventListener('click', async (e) => {
+      const btn = e.currentTarget, text = document.getElementById('bib-text').textContent;
+      try { await navigator.clipboard.writeText(text); }
+      catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('bib-text'));
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); sel.removeAllRanges(); }
+      btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  </script>
 </body>
 </html>
