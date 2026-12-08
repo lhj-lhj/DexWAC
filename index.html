@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DexWAC — A Unified World–Actor–Critic Model for Dexterous Robot Manipulation</title>
-  <link rel="stylesheet" href="assets/paper-layout.css?v=2">
+  <meta name="description" content="DexWAC jointly learns an actor, an action-conditioned world model, and a bootstrapped critic in one model for dexterous robot manipulation.">
+  <meta property="og:title" content="DexWAC: A Unified World–Actor–Critic Model for Dexterous Robot Manipulation">
+  <meta property="og:image" content="https://lhj-lhj.github.io/DexWAC/assets/video-poster.jpg">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/paper-layout.css?v=3">
   <script defer src="assets/particle-flow.js?v=2"></script>
 </head>
 <body>
@@ -17,7 +21,7 @@
         <span>Hongjia Liu<sup>1,2</sup></span> <span>Dacheng Zhou<sup>2,3</sup></span>
         <span>Minghao Fu<sup>1</sup></span> <span>Chuanjun Guo<sup>2</sup></span>
         <span>Tianze Wang<sup>2</sup></span> <span>Qingtao Liu<sup>2</sup></span>
-        <span>He Wang<sup>2,4</sup></span> <span>Li Yi<sup>2,5</sup></span>
+        <span>He Wang<sup>2,4</sup></span> <span>Li Yi<sup>2,5,6</sup></span>
       </p>
       <p class="affiliations">
         <span><sup>1</sup> University of California, San Diego</span>
@@ -25,22 +29,34 @@
         <span><sup>3</sup> École Polytechnique Fédérale de Lausanne (EPFL), Switzerland</span>
         <span><sup>4</sup> Peking University</span>
         <span><sup>5</sup> Tsinghua University</span>
+        <span><sup>6</sup> Shanghai Qi Zhi Institute</span>
       </p>
       <div class="paper-resources">
         <a class="paper-link" href="DexWAC.pdf">Paper <span aria-hidden="true">↗</span></a>
+        <a class="video-link" href="#video">Video <span aria-hidden="true">▶</span></a>
         <span class="code-status">Code coming soon</span>
       </div>
     </div>
   </header>
   <main>
-    <section aria-labelledby="abstract">
+    <section class="video-section" aria-labelledby="video">
+      <h2 id="video">Video</h2>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="assets/video-poster.jpg" width="1920" height="1080">
+          <source src="assets/dexwac-video.mp4" type="video/mp4">
+          Your browser does not support embedded video. <a href="assets/dexwac-video.mp4">Download the video</a>.
+        </video>
+      </div>
+      <p class="video-note">2.5-minute overview with narration · <a href="assets/dexwac-video.mp4" download>Download MP4</a></p>
+    </section>
+    <section class="abstract" aria-labelledby="abstract">
       <h2 id="abstract">Abstract</h2>
       <p>Robot demonstrations provide more than actions to imitate: they reveal how actions change the world and how those changes contribute to task success. Recent world–action models (WAMs) extend vision–language–action (VLA) models with the first signal by jointly predicting actions and future observations, yet this predictive ability serves only as an auxiliary loss for policy learning. Meanwhile, most policy improvement methods learn dynamics and values in separate models, increasing training overhead and limiting representation sharing between these complementary objectives.</p>
       <p>We introduce <strong>DexWAC</strong>, a unified world–actor–critic model that jointly learns an actor, an action-conditioned world model, and a bootstrapped critic in a single robot pretraining stage. Our key insight is that visual prediction encourages control-relevant features, while value supervision promotes task-relevant representations; together, they shape a representation suited to policy learning. Built on an image-editing backbone, DexWAC predicts, for each action chunk, the visual latent and proprioception at its endpoint together with its reward and continuation, so the world model alone efficiently yields complete imagined transitions without generating intermediate video frames.</p>
       <p>After adapting the world model and critic on real rollouts, we improve the pretrained actor through either critic-guided best-of-<em>N</em> selection or PPO on imagined rollouts. DexWAC surpasses the large-scale pretrained VLA and WAM baselines in simulation and achieves 75% average success on two real-world tasks, compared with 45% for π<sub>0.5</sub>. Its world model is more accurate and faster than video-based baselines, and ablations confirm that learning dynamics and value together improves the policy.</p>
     </section>
     <figure>
-      <a href="assets/workflow.png"><img src="assets/workflow.png" width="6976" height="3576" alt="DexWAC workflow from joint pretraining through rollout adaptation to model-based policy improvement."></a>
+      <a href="assets/workflow.png"><img src="assets/workflow-web.png" width="2400" height="1230" loading="lazy" alt="DexWAC workflow from joint pretraining through rollout adaptation to model-based policy improvement."></a>
       <figcaption>Figure 1. DexWAC training and policy improvement.</figcaption>
     </figure>
     <figure>
